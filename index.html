@@ -45,6 +45,9 @@ html[lang=pt-BR] .hero h1{letter-spacing:-.06em}
   [data-speaker=housing]{--day:#415e72;--night:#abcde2}
   body:not(.plain-characters) :is([data-name],[data-speaker]){color:var(--day)}
   body.dark:not(.plain-characters) :is([data-name],[data-speaker]){color:var(--night)}
+  .reader [data-speaker][title]{cursor:pointer}
+  .plain-characters .speaker-tip{display:none}
+  .toast{pointer-events:none;width:max-content;bottom:calc(20px + env(safe-area-inset-bottom))}
 }
 /* Chapter footnotes */
 .note-anchor{white-space:nowrap}
@@ -812,7 +815,9 @@ html[lang=pt-BR] .hero h1{letter-spacing:-.06em}
 <div class="seg two" role="group" aria-labelledby="colors-label">
 <button aria-pressed="true" data-colors="on" data-en="On" data-pt="Ativadas">On</button>
 <button aria-pressed="false" data-colors="off" data-en="Off" data-pt="Desativadas">Off</button>
-</div></div>
+</div>
+<p class="toc-note speaker-tip" data-en="Tap or hover over dialogue in the story to see who’s speaking." data-pt="Toque em uma fala na história ou passe o cursor sobre ela para ver quem está falando.">Tap or hover over dialogue in the story to see who’s speaking.</p>
+</div>
 <p class="sample" data-en-html="&lt;span data-speaker=&quot;martin&quot;&gt;“Why don't we make the waiting period the same for everybody?”&lt;/span&gt; &lt;span data-name=&quot;martin&quot;&gt;Martin&lt;/span&gt; asked.&lt;br&gt;&lt;span data-speaker=&quot;iona&quot;&gt;“It is the same for everybody,”&lt;/span&gt; said &lt;span data-name=&quot;iona&quot;&gt;Iona&lt;/span&gt;." data-pt-html="&lt;span data-speaker=&quot;martin&quot;&gt;“Por que não tornamos o período de espera igual para todos?”&lt;/span&gt;, perguntou &lt;span data-name=&quot;martin&quot;&gt;Martin&lt;/span&gt;.&lt;br&gt;&lt;span data-speaker=&quot;iona&quot;&gt;“Já é igual para todos”&lt;/span&gt;, respondeu &lt;span data-name=&quot;iona&quot;&gt;Iona&lt;/span&gt;."><span data-speaker="martin">“Why don't we make the waiting period the same for everybody?”</span> <span data-name="martin">Martin</span> asked.<br><span data-speaker="iona">“It is the same for everybody,”</span> said <span data-name="iona">Iona</span>.</p>
 <p class="toc-note" data-en="Your reading preferences and position are saved on this device." data-pt="Suas preferências e sua posição de leitura são salvas neste dispositivo.">Your reading preferences and position are saved on this device.</p></div></dialog>
 <dialog id="note-dialog" aria-labelledby="note-label note-title" aria-describedby="note-definition">
@@ -832,6 +837,7 @@ let language='en';const tr=(en,pt)=>language==='pt-BR'?pt:en;
 const sizeMap={small:17,medium:19,large:23};
 const settings={size:'medium',theme:'paper',colors:'on',...storage.get('settings')};
 function applyCharacterColors(){
+  hideToast();
   const enabled=settings.colors==='on';
   document.body.classList.toggle('plain-characters',!enabled);
   $$('[data-colors]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.colors===settings.colors)));
@@ -867,7 +873,23 @@ resume.addEventListener('click',e=>{if(!lastSaved)return;e.preventDefault();cons
 function update(){ticking=false;const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))+30;const first=chapterEls[0].getBoundingClientRect().top+scrollY,last=chapterEls.at(-1).getBoundingClientRect().bottom+scrollY,readingRange=Math.max(1,last-first-innerHeight+top);const pct=Math.min(100,Math.max(0,(scrollY+top-first)/readingRange*100));progress.style.width=pct+'%';progress.parentElement.setAttribute('aria-valuenow',Math.round(pct));let i=-1;for(let j=0;j<chapterEls.length;j++){if(chapterEls[j].getBoundingClientRect().top<=top+6)i=j;else break}if(i!==active){active=i;current.textContent=i<0?tr('An original novella','Uma novela original'):chapterEls[i].dataset.roman+' / '+chapterEls[i].dataset.title;$$('.toc-list a').forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});}if(i>=0&&Date.now()-savedAt>220){const section=chapterEls[i],paras=$$('.chapter-body p',section);let p=null;for(const el of paras){if(el.getBoundingClientRect().top<=top)p=el;else break}let frac=0;if(p)frac=Math.min(.99,Math.max(0,(top-p.getBoundingClientRect().top)/Math.max(1,p.offsetHeight)));lastSaved={chapter:i,paragraph:p?.id||null,fraction:frac};storage.set('position',lastSaved);savedAt=Date.now();refreshResume()}}
 function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('pagehide',update);
 const share=$('#share-button');if(!/^https?:$/.test(location.protocol)){share.hidden=true}else{share.hidden=false;share.addEventListener('click',async()=>{const url=new URL(location.href);url.searchParams.set('lang',language);url.hash=active>=0?chapterEls[active].id:'';if(navigator.share){try{await navigator.share({title:tr('The Allowance','A Cota'),text:tr('An original philosophical science-fiction novella.','Uma novela original de ficção científica filosófica.'),url:url.href});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(url.href);toast(tr('Link copied','Link copiado'))}catch{window.prompt(tr('Copy this reading link:','Copie este link de leitura:'),url.href)}})}
-function toast(message){const t=$('#toast');t.textContent=message;t.hidden=false;setTimeout(()=>t.hidden=true,2000)}
+const notice=$('#toast');
+let toastTimer;
+function hideToast(){
+  clearTimeout(toastTimer);
+  notice.hidden=true;
+}
+function toast(message){
+  clearTimeout(toastTimer);
+  notice.textContent=message;
+  notice.hidden=false;
+  toastTimer=setTimeout(hideToast,2000);
+}
+$('.reader').addEventListener('click',event=>{
+  const line=event.target.closest('[data-speaker][title]');
+  if(!line || event.target.closest('.note-ref') || !window.getSelection().isCollapsed) return;
+  toast(line.title);
+});
 
 // Paragraph ID, English and Portuguese phrases, then their definitions in the same order.
 const footnotes = [

@@ -14,7 +14,7 @@ Uma novela ilustrada de ficção científica em 13 capítulos, de Rodrigo Setti 
 - Select a small superscript number for a definition in your reading language. **Back to reading** or `Esc` returns you to the same passage.
 
 - Switch between **EN** and **PT** without losing your place. Open **Aa** to change the text size, theme or **Character colors** (**Cores dos personagens**).
-- By default, characters’ names and dialogue share a color. Hover over a line of dialogue to see who’s speaking.
+- By default, characters’ names and dialogue share a color. With **Character colors** on, tap or hover over dialogue to see who’s speaking.
 - The browser saves your language, preferences and reading position locally. Use **Continue reading** on the cover to resume in the same browser.
 - **Share** links to the current chapter in the selected language. For example, [Capítulo I](https://rodrigosetti.github.io/the-allowance-novel/?lang=pt-BR#chapter-1) opens in Brazilian Portuguese.
 
