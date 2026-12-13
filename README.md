@@ -11,6 +11,7 @@ Uma novela ilustrada de ficção científica em 13 capítulos, de Rodrigo Setti 
 > A primeira evidência de que a humanidade havia criado vida consciente foi um relatório orçamentário.
 
 ## Reading
+- Select a small superscript number for a definition in your reading language. **Back to reading** or `Esc` returns you to the same passage.
 
 - Switch between **EN** and **PT** without losing your place. Open **Aa** to change the text size or switch between paper and dark themes.
 - The browser saves your language, preferences and reading position locally. Use **Continue reading** on the cover to resume in the same browser.
