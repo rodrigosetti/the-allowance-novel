@@ -12,8 +12,6 @@ Uma novela ilustrada de ficção científica em 14 capítulos, de Rodrigo Setti 
 
 ## Reading
 - Follow underlined passages to 22 illustrated political landmarks. Each includes historical context and a short fictional document. **Back to the passage** returns to the book.
-- Select a small superscript number for a definition in your reading language. **Back to reading** or `Esc` returns you to the same passage.
-
 - Switch between **EN** and **PT** without losing your place. Open **Aa** to change the text size, theme or **Character colors** (**Cores dos personagens**).
 - **Character colors** is off by default. Turn it on to match each character’s name and dialogue by color. Tap or hover over dialogue to see who’s speaking.
 - The browser saves your language, preferences and reading position locally. Use **Continue reading** on the cover to resume in the same browser.

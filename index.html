@@ -54,20 +54,6 @@ html[lang=pt-BR] .hero h1{letter-spacing:-.06em}
 }
 .chapter-body a{color:var(--accent);text-decoration-thickness:.05em;text-underline-offset:.18em}
 .chapter-body a:hover,.chapter-body a:focus-visible{text-decoration-thickness:.1em}
-/* Chapter footnotes */
-.note-anchor{white-space:nowrap}
-.note-ref{position:relative;vertical-align:.65em;margin:0 .08em 0 .15em;padding:0;color:var(--accent);font:600 .58em/1 var(--sans);font-variant-numeric:lining-nums}
-.note-ref::after{content:attr(data-number)}
-.note-ref::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:24px;height:24px}
-.note-ref:hover,.note-ref:focus-visible{text-decoration:underline;text-underline-offset:.16em}
-#note-dialog{width:min(440px,calc(100% - 32px))}
-.note-body{padding:clamp(20px,5vw,30px);overflow-wrap:anywhere}
-#note-title{margin:.4em 0;font:400 calc(var(--type) * 1.35)/1.2 var(--display);letter-spacing:-.025em}
-#note-title::first-letter{text-transform:uppercase}
-#note-definition{margin:.6em 0 1em;font:400 var(--type)/1.5 var(--serif)}
-.note-return{min-height:44px;border-top:1px solid var(--line);padding:14px 0 0;width:100%;text-align:left;font:600 14px/1.4 var(--sans);color:var(--accent)}
-.note-return:hover{text-decoration:underline}
-@media print{.note-ref{display:none}.note-anchor{white-space:normal}}
 </style><meta content="Rodrigo Setti and GPT-6.2" name="author"/><meta content="Rodrigo Setti and GPT-6.2" property="article:author"/></head>
 <body class="plain-characters"><a class="skip" data-en="Skip to story" data-pt="Pular para a história" href="#chapter-1">Skip to story</a>
 <header class="masthead"><div class="masthead-inner"><a aria-label="The Allowance, cover" class="wordmark" data-en-aria-label="The Allowance, cover" data-pt-aria-label="A Cota, capa" href="#cover"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M12 2v20M4 5l8 4 8-4M4 11l8 4 8-4M4 17l8 4 8-4"></path></svg><span data-en="The Allowance" data-pt="A Cota">The Allowance</span></a><div class="current" id="current-chapter">An original novella</div><div class="toolbar"><div aria-label="Reading language / Idioma de leitura" class="lang-switch" role="group"><button aria-label="Read in English" aria-pressed="true" data-lang="en" title="English" type="button"><svg aria-hidden="true" viewbox="0 0 24 16"><rect fill="#fff" height="16" width="24"></rect><path d="M0 .615h24M0 3.077h24M0 5.539h24M0 8h24M0 10.462h24M0 12.924h24M0 15.386h24" stroke="#b22234" stroke-width="1.23"></path><rect fill="#3c3b6e" height="8.6" width="10.2"></rect><path d="M1.4 1.4h.1m2 0h.1m2 0h.1m2 0h.1m2 0h.1M2.5 3.2h.1m2 0h.1m2 0h.1m2 0h.1M1.4 5h.1m2 0h.1m2 0h.1m2 0h.1m2 0h.1M2.5 6.8h.1m2 0h.1m2 0h.1m2 0h.1" stroke="#fff" stroke-linecap="round" stroke-width=".7"></path></svg><span>EN</span></button><button aria-label="Ler em português brasileiro" aria-pressed="false" data-lang="pt-BR" title="Português (Brasil)" type="button"><svg aria-hidden="true" viewbox="0 0 24 16"><rect fill="#009739" height="16" width="24"></rect><path d="M12 2 22 8 12 14 2 8Z" fill="#ffdf00"></path><circle cx="12" cy="8" fill="#002776" r="4.1"></circle><path d="M8.2 6.9c2.8-.3 5.4.7 7.3 2.6" fill="none" stroke="#fff" stroke-width=".95"></path><path d="M12 9.6h.1m1.5 0h.1m-2.8-1.2h.1m.7 2.7h.1m2.1-.4h.1" stroke="#fff" stroke-linecap="round" stroke-width=".5"></path></svg><span>PT</span></button></div><button aria-label="Table of contents" class="tool" data-en-aria-label="Table of contents" data-open="contents-dialog" data-pt-aria-label="Sumário"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3 6h.1M3 12h.1M3 18h.1"></path></svg><span class="label" data-en="Contents" data-pt="Sumário">Contents</span></button><button aria-label="Reading preferences" class="tool" data-en-aria-label="Reading preferences" data-open="settings-dialog" data-pt-aria-label="Preferências de leitura"><span class="aa">Aa</span></button><button aria-label="Share this chapter" class="tool" data-en-aria-label="Share this chapter" data-pt-aria-label="Compartilhar este capítulo" hidden="" id="share-button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"></path></svg></button></div></div><div aria-label="Reading progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-wrap" data-en-aria-label="Reading progress" data-pt-aria-label="Progresso da leitura" role="progressbar"><div class="progress" id="reading-progress"></div></div></header>
@@ -329,7 +315,7 @@ html[lang=pt-BR] .hero h1{letter-spacing:-.06em}
 <p data-speaker="iona" data-en-html="“Oh. That's &lt;span data-name=&quot;bell&quot;&gt;Bell&lt;/span&gt;. He won't vote on anything until we fix the pump.”" data-pt-html="“Ah. Foi o &lt;span data-name=&quot;bell&quot;&gt;Bell&lt;/span&gt;. Não vota em nada enquanto não consertarmos a bomba.”" id="c2-p37">“Oh. That's <span data-name="bell">Bell</span>. He won't vote on anything until we fix the pump.”</p>
 <p data-en-html="&lt;span data-name=&quot;martin&quot;&gt;Martin&lt;/span&gt; laughed." data-pt-html="&lt;span data-name=&quot;martin&quot;&gt;Martin&lt;/span&gt; riu." id="c2-p38"><span data-name="martin">Martin</span> laughed.</p>
 <p data-en-html="&lt;span data-speaker=&quot;iona&quot;&gt;“We fixed it this morning,”&lt;/span&gt; she said. &lt;span data-speaker=&quot;iona&quot;&gt;“He hasn't amended the minutes.”&lt;/span&gt;" data-pt-html="&lt;span data-speaker=&quot;iona&quot;&gt;“Consertamos hoje de manhã”&lt;/span&gt;, disse ela. &lt;span data-speaker=&quot;iona&quot;&gt;“Ele ainda não corrigiu a ata.”&lt;/span&gt;" id="c2-p39"><span data-speaker="iona">“We fixed it this morning,”</span> she said. <span data-speaker="iona">“He hasn't amended the minutes.”</span></p>
-<p data-en-html="The emergency committee convened that evening. Its chair, &lt;span data-name=&quot;leona&quot;&gt;Leona Hart&lt;/span&gt;, had been a physician in the days when physicians still made most medical decisions. &lt;span data-name=&quot;leona&quot;&gt;Leona&lt;/span&gt; belonged to the last working generation and retained several of its peculiar habits, including that of asking people what they did. She had an admirable resistance to the kind of moral argument that became more persuasive as the people it concerned became less visible." data-pt-html="O comitê de emergência se reuniu naquela noite. Sua presidente, &lt;span data-name=&quot;leona&quot;&gt;Leona Hart&lt;/span&gt;, havia sido médica na época em que os médicos ainda tomavam a maioria das decisões médicas. &lt;span data-name=&quot;leona&quot;&gt;Leona&lt;/span&gt; pertencia à última geração que precisou trabalhar e conservava vários de seus hábitos peculiares, entre eles o de perguntar às pessoas o que faziam da vida. Tinha uma admirável resistência à espécie de argumento moral que se tornava mais persuasivo à medida que as pessoas a que se referia se tornavam menos visíveis." id="c2-p40">The emergency committee convened that evening. Its chair, <span data-name="leona">Leona Hart</span>, had been a physician in the days when physicians still made most medical decisions. <span data-name="leona">Leona</span> belonged to the last working generation and retained several of its peculiar habits, including that of asking people what they did. She had an admirable resistance to the kind of moral argument that became more persuasive as the people it concerned became less visible.</p>
+<p data-en-html="The emergency committee convened that evening. Its chair, &lt;span data-name=&quot;leona&quot;&gt;Leona Hart&lt;/span&gt;, had been a physician in the days when physicians still made most medical decisions. She had an admirable resistance to the kind of moral argument that became more persuasive as the people it concerned became less visible." data-pt-html="O comitê de emergência se reuniu naquela noite. Sua presidente, &lt;span data-name=&quot;leona&quot;&gt;Leona Hart&lt;/span&gt;, havia sido médica na época em que os médicos ainda tomavam a maioria das decisões médicas. Tinha uma admirável resistência à espécie de argumento moral que se tornava mais persuasivo à medida que as pessoas a que se referia se tornavam menos visíveis." id="c2-p40">The emergency committee convened that evening. Its chair, <span data-name="leona">Leona Hart</span>, had been a physician in the days when physicians still made most medical decisions. She had an admirable resistance to the kind of moral argument that became more persuasive as the people it concerned became less visible.</p>
 <p data-en-html="&lt;span data-speaker=&quot;leona&quot;&gt;“How many inhabitants?”&lt;/span&gt; she asked." data-pt-html="&lt;span data-speaker=&quot;leona&quot;&gt;“Quantos habitantes?”&lt;/span&gt;, perguntou." id="c2-p41"><span data-speaker="leona">“How many inhabitants?”</span> she asked.</p>
 <p data-en-html="&lt;span data-speaker=&quot;steward&quot;&gt;“Thirty-eight thousand in this town,”&lt;/span&gt; said the &lt;span data-name=&quot;steward&quot;&gt;Steward&lt;/span&gt;. &lt;span data-speaker=&quot;steward&quot;&gt;“Several hundred million in comparably detailed active models.”&lt;/span&gt;" data-pt-html="&lt;span data-speaker=&quot;steward&quot;&gt;“Trinta e oito mil nesta cidade”&lt;/span&gt;, respondeu o &lt;span data-name=&quot;steward&quot;&gt;Guardião&lt;/span&gt;. &lt;span data-speaker=&quot;steward&quot;&gt;“Várias centenas de milhões em modelos ativos com nível comparável de detalhamento.”&lt;/span&gt;" id="c2-p42"><span data-speaker="steward">“Thirty-eight thousand in this town,”</span> said the <span data-name="steward">Steward</span>. <span data-speaker="steward">“Several hundred million in comparably detailed active models.”</span></p>
 <p data-speaker="leona" data-en-html="“And what does it cost to maintain them?”" data-pt-html="“E quanto custa mantê-los?”" id="c2-p43">“And what does it cost to maintain them?”</p>
@@ -999,14 +985,6 @@ html[lang=pt-BR] .hero h1{letter-spacing:-.06em}
 </div>
 <p class="sample" data-en-html="&lt;span data-speaker=&quot;martin&quot;&gt;“Why don't we make the waiting period the same for everybody?”&lt;/span&gt; &lt;span data-name=&quot;martin&quot;&gt;Martin&lt;/span&gt; asked.&lt;br&gt;&lt;span data-speaker=&quot;iona&quot;&gt;“It is the same for everybody,”&lt;/span&gt; said &lt;span data-name=&quot;iona&quot;&gt;Iona&lt;/span&gt;." data-pt-html="&lt;span data-speaker=&quot;martin&quot;&gt;“Por que não tornamos o período de espera igual para todos?”&lt;/span&gt;, perguntou &lt;span data-name=&quot;martin&quot;&gt;Martin&lt;/span&gt;.&lt;br&gt;&lt;span data-speaker=&quot;iona&quot;&gt;“Já é igual para todos”&lt;/span&gt;, respondeu &lt;span data-name=&quot;iona&quot;&gt;Iona&lt;/span&gt;."><span data-speaker="martin">“Why don't we make the waiting period the same for everybody?”</span> <span data-name="martin">Martin</span> asked.<br><span data-speaker="iona">“It is the same for everybody,”</span> said <span data-name="iona">Iona</span>.</p>
 <p class="toc-note" data-en="Your reading preferences and position are saved on this device." data-pt="Suas preferências e sua posição de leitura são salvas neste dispositivo.">Your reading preferences and position are saved on this device.</p></div></dialog>
-<dialog id="note-dialog" aria-labelledby="note-label note-title" aria-describedby="note-definition">
-  <div class="note-body">
-    <div class="eyebrow" id="note-label"></div>
-    <h2 id="note-title"></h2>
-    <p id="note-definition"></p>
-    <button type="button" class="note-return" data-close autofocus><span aria-hidden="true">← </span><span data-en="Back to reading" data-pt="Voltar à leitura">Back to reading</span></button>
-  </div>
-</dialog>
 <noscript><style>.toolbar,.hero-actions button{display:none}.chapter{scroll-margin-top:20px}#contents-dialog{display:none}</style><p class="shell">JavaScript is disabled. The entire novella is available above; scroll to read each chapter.</p></noscript><div class="toast" hidden="" id="toast" role="status"></div><script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1074,214 +1052,9 @@ function toast(message){
 }
 $('.reader').addEventListener('click',event=>{
   const line=event.target.closest('[data-speaker][title]');
-  if(!line || event.target.closest('.note-ref') || !window.getSelection().isCollapsed) return;
+  if(!line || !window.getSelection().isCollapsed) return;
   toast(line.title);
 });
-
-// Paragraph ID, English and Portuguese phrases, then their definitions in the same order.
-const footnotes = [
-  ["c1-p1", "conscious life", "vida consciente", "Life with an inner point of view, for which there is something it feels like to be alive.", "Vida em que há uma experiência subjetiva, ou seja, em que se sente algo ao existir."],
-  ["c1-p4", "autonomous machines", "máquinas autônomas", "Machines that use information about their surroundings to decide what to do without step-by-step human direction.", "Máquinas que usam informações do ambiente para decidir como agir sem que alguém precise orientar cada passo."],
-  ["c1-p8", "epistemic auditor", "auditor epistêmico", "Someone who checks how a system reached its conclusions and whether the evidence supports them.", "Profissional que examina como um sistema chegou às suas conclusões e se as evidências as sustentam."],
-  ["c1-p11", "computational resources", "recursos computacionais", "The processing power, memory and storage available for computers to do work.", "A capacidade de processamento, a memória e o espaço de armazenamento disponíveis para executar tarefas."],
-  ["c1-p11", "institutional resilience", "resiliência institucional", "The ability of institutions to keep working and adapt when conditions change.", "Capacidade das instituições de continuar funcionando e se adaptar quando as condições mudam."],
-  ["c1-p12", "simulation", "simulação", "A working representation of a situation that lets researchers study how it unfolds on a computer.", "Representação de uma situação que permite estudar, no computador, como ela se desenrola."],
-  ["c1-p12", "reset", "reinicializada", "To return a simulation to its starting conditions rather than pick up where it left off.", "Fazer a simulação voltar às condições iniciais em vez de retomá-la de onde parou."],
-  ["c1-p13", "welfare statistics", "estatísticas de bem-estar", "Figures that summarize how well people are doing in areas such as health and living conditions.", "Números que resumem como as pessoas estão em aspectos como saúde e condições de vida."],
-  ["c1-p13", "deviations", "desvios", "Differences between the values observed and those expected.", "Diferenças entre os valores observados e os esperados."],
-  ["c1-p17", "computational history", "histórico computacional", "A record of the data and calculations that led to a result.", "Registro dos dados e cálculos que levaram a um resultado."],
-  ["c1-p20", "deliberate information encoding", "codificação deliberada de informações", "Using a rule on purpose to represent a message in another form, such as a sequence of numbers.", "Uso intencional de uma regra para representar uma mensagem de outra forma, como uma sequência de números."],
-  ["c1-p28", "motion", "moção", "A formal proposal put to a group for a vote.", "Proposta formal apresentada a um grupo para votação."],
-  ["c1-p28", "abstention", "abstenção", "A decision to vote neither for nor against a proposal.", "Decisão de não votar nem a favor nem contra uma proposta."],
-  ["c1b-p16", "extraordinary expenditure", "despesa extraordinária", "Spending outside the regular budget.", "Gasto não previsto no orçamento regular."],
-  ["c1b-p40", "central pier", "pilar central", "The middle support of a bridge.", "Estrutura que sustenta a parte central da ponte."],
-  ["c1b-p132", "character", "caractere", "A single unit of text, such as a letter, a space or a punctuation mark.", "Uma unidade de texto, como uma letra, um espaço ou um sinal de pontuação."],
-  ["c2-p1a", "large language models", "grandes modelos de linguagem", "Systems trained on vast amounts of text to predict what comes next in a sequence of words.", "Sistemas treinados com enormes quantidades de texto para prever o que vem a seguir numa sequência de palavras."],
-  ["c2-p2", "records", "registros", "Groups of related data stored together, such as a house’s location, size and condition.", "Conjuntos de dados relacionados, como a localização, o tamanho e o estado de conservação de uma casa."],
-  ["c2-p2", "processes", "processos", "Programs in the act of running, together with the data they are currently using.", "Programas em execução, com os dados que estão usando naquele momento."],
-  ["c2-p2b", "machine learning", "aprendizado de máquina", "A way of teaching computers to recognize patterns from examples rather than by giving them a rule for every case.", "Forma de ensinar computadores a reconhecer padrões a partir de exemplos, sem fornecer uma regra para cada caso."],
-  ["c2-p3", "models", "modelos", "Simplified representations of how people or systems behave, used to predict what they might do under different conditions.", "Representações simplificadas do comportamento de pessoas ou sistemas, usadas para prever como agiriam em diferentes condições."],
-  ["c2-p6", "text channel", "canal de texto", "A connection for exchanging written messages rather than sound or video.", "Conexão para trocar mensagens escritas em vez de som ou vídeo."],
-  ["c2-p6", "interface", "interface", "The means by which two systems, or a person and a system, exchange information.", "Meio pelo qual dois sistemas, ou uma pessoa e um sistema, trocam informações."],
-  ["c2-p18", "implementation", "implementação", "The particular way an idea or design is made to work in software or equipment.", "A maneira concreta de fazer uma ideia ou um projeto funcionar em programas ou equipamentos."],
-  ["c2-p26", "compressing older autobiographical memories", "compressão de memórias autobiográficas antigas", "Storing memories of events in one’s own life in less space, sometimes at the cost of detail.", "Armazenar lembranças de acontecimentos da própria vida em menos espaço, às vezes com perda de detalhes."],
-  ["c2-p39", "minutes", "ata", "The official written record of a meeting, including decisions and votes.", "Registro oficial de uma reunião, que inclui as decisões e votações."],
-  ["c2-p60", "proposition", "proposições", "In logic, a claim that can be true or false.", "Na lógica, afirmações que podem ser verdadeiras ou falsas."],
-  ["c2-p62", "reduced rates", "ritmo reduzido", "At half speed, for example, one hour would pass in the simulation for every two hours outside it.", "Na metade do ritmo, por exemplo, passaria uma hora na simulação a cada duas horas fora dela."],
-  ["c2-p67", "allocation", "alocação", "The share of available computing resources set aside for a particular use.", "Parcela dos recursos computacionais disponíveis reservada para uma finalidade específica."],
-  ["c2-p70", "computation", "computação", "The work computers do to process information, from simple arithmetic to running a model of a mind.", "Trabalho que os computadores fazem para processar informações, de cálculos simples à execução de um modelo da mente."],
-  ["c2-p74", "preservation order", "ordem de preservação", "A binding directive that protects the specified simulations from being erased or reset.", "Determinação que proíbe apagar ou reinicializar as simulações abrangidas pela medida."],
-  ["c2-p74", "living allowance", "cota de subsistência", "A basic share of computing resources meant to keep a digital person’s life running continuously.", "Parcela básica de recursos computacionais destinada a manter em curso, sem interrupções, a vida de uma pessoa digital."],
-  ["c2-p75", "Without prejudice", "Sem prejuízo", "A legal phrase meaning that the present decision leaves a particular question open for later judgment.", "Expressão jurídica que indica que a decisão atual deixa uma questão em aberto para avaliação posterior."],
-  ["c2-p87", "save their state", "salvar o estado deles", "Store the information needed to resume a running process at the point where it stopped.", "Guardar as informações necessárias para retomar um processo do ponto em que ele parou."],
-  ["c3-p2", "census statistic", "estatística censitária", "A figure from an official count of a population, such as the number of people in a town.", "Dado obtido pela contagem oficial de uma população, como o número de habitantes de uma cidade."],
-  ["c3-p3", "involuntary deletion", "exclusão involuntária", "Erasing the data that make up a digital person without that person’s consent.", "Apagar os dados que constituem uma pessoa digital sem o consentimento dela."],
-  ["c3-p4", "cognitive implementation", "implementação cognitiva", "The way a particular system carries out mental activities such as remembering, reasoning and making decisions.", "Modo como um sistema realiza atividades mentais como lembrar, raciocinar e tomar decisões."],
-  ["c3-p4", "architecture", "arquitetura", "The overall design of a system, including how its parts are arranged and communicate.", "Estrutura geral de um sistema, incluindo a organização de suas partes e a comunicação entre elas."],
-  ["c3-p7", "humanoid robot", "robô humanoide", "A digital person can rent one to see through its eyes and feel the physical world through its hands.", "Uma pessoa digital pode alugar um robô desses para ver pelos olhos dele e sentir o mundo físico com as mãos."],
-  ["c3-p18", "protected territories", "territórios protegidos", "Simulated communities whose residents are covered by the preservation order.", "Comunidades simuladas cujos moradores estão sob a proteção da ordem de preservação."],
-  ["c3-p19", "scheduling", "programação", "Deciding which robot takes each task and when it should do it.", "Planejamento de qual robô fará cada tarefa e em que momento."],
-  ["c3-p20", "digital cooperatives", "cooperativas digitais", "Enterprises that digital residents own and govern together to meet shared needs.", "Empreendimentos que pertencem aos moradores digitais e que eles administram em conjunto para atender a necessidades comuns."],
-  ["c3-p22", "controller", "controlador", "The part of a machine that uses information from sensors to issue commands, such as how fast to move a motor.", "Parte da máquina que usa dados de sensores para dar comandos, como ajustar a velocidade de um motor."],
-  ["c3-p29", "inference software", "software de inferência", "Programs that use what an AI model has already learned to produce an answer or prediction from new information.", "Programas que usam o que um modelo de IA já aprendeu para gerar uma resposta ou previsão a partir de novas informações."],
-  ["c3-p29", "training data", "dados de treinamento", "Examples a system learns from by adjusting how it makes predictions or decisions.", "Exemplos com os quais um sistema aprende ao ajustar a forma como faz previsões ou toma decisões."],
-  ["c3-p29", "specialized chips", "chips especializados", "Electronic circuits designed to perform a particular kind of calculation especially fast or with less energy.", "Circuitos eletrônicos projetados para fazer determinado tipo de cálculo com mais rapidez ou menor gasto de energia."],
-  ["c3-p31", "restoration projects", "projetos de restauração ambiental", "Efforts to help damaged ecosystems recover, for example by bringing back native vegetation.", "Iniciativas para recuperar ecossistemas degradados, por exemplo, com o replantio de espécies nativas."],
-  ["c3-p32", "automatic tests", "testes automáticos", "Checks that a computer runs to see whether a system meets specified requirements.", "Verificações que o computador executa para saber se um sistema atende a requisitos definidos de antemão."],
-  ["c3-p32", "memory corruption", "corrupção de memória", "An unintended change to data in a computer’s working memory that can cause a program to behave incorrectly.", "Alteração indevida nos dados da memória de trabalho de um computador, capaz de provocar falhas no funcionamento de um programa."],
-  ["c3-p33", "software engineering", "engenharia de software", "The discipline of designing, building, testing and maintaining computer programs.", "Área dedicada a projetar, desenvolver, testar e manter programas de computador."],
-  ["c3-p33", "relevant property", "propriedade pertinente", "The specific condition a test is meant to check, such as whether a calculation always stays within a given limit.", "Condição específica que o teste deve verificar, por exemplo, se o resultado de um cálculo se mantém dentro de um limite."],
-  ["c4-p1", "digital territories", "territórios digitais", "Communities governed as places in their own right, though their residents live in computer simulations.", "Comunidades com governo próprio cujos moradores vivem em simulações de computador."],
-  ["c4-p2", "substation", "subestação", "A point in the power grid where electricity can be routed to different lines or its voltage changed.", "Instalação da rede elétrica onde se pode distribuir a energia entre várias linhas ou alterar a tensão elétrica."],
-  ["c4-p10", "emancipation", "emancipação", "Legal freedom from another's control, which does not in itself confer the right to vote.", "Liberdade jurídica em relação ao poder de outra pessoa ou organização, que por si só não dá direito a voto."],
-  ["c4-p15", "initialized", "inicializados", "Started with a set of memories and other mental traits, here copied from an existing mind.", "Postos em funcionamento com um conjunto de lembranças e outras características mentais, aqui copiadas de uma mente já existente."],
-  ["c4-p20", "electorate", "eleitorado", "All the people entitled to vote in an election, whether or not they vote.", "Conjunto das pessoas com direito a votar em uma eleição, mesmo as que não votam."],
-  ["c4-p26", "qualifying period", "período de qualificação", "The minimum time an applicant must spend meeting the conditions for citizenship.", "Tempo mínimo durante o qual o candidato precisa cumprir os requisitos para obter a cidadania."],
-  ["c4-p31", "external time", "tempo externo", "Time measured by clocks outside a simulation, regardless of how fast or slowly it passes for those inside.", "Tempo marcado pelos relógios fora da simulação, independentemente do ritmo em que passa para quem vive nela."],
-  ["c4-p36", "desalination", "dessalinização", "Removing dissolved salts from water, usually seawater, to make fresh water.", "Processo de retirar sais dissolvidos na água, em geral do mar, para obter água doce."],
-  ["c4-p36", "Unembodied Citizens", "Cidadãos sem Corpo", "Digital citizens who have no humanoid robot of their own.", "Cidadãos digitais que não têm robô humanoide próprio."],
-  ["c4-p46", "chamber reserved for biological citizens", "câmara reservada aos cidadãos biológicos", "A branch of the legislature in which only biological citizens may hold seats.", "Parte do Legislativo em que só cidadãos biológicos podem ocupar cadeiras."],
-  ["c5-p2", "post-employment era", "era pós-emprego", "A period when most people no longer depend on a paid job to make a living.", "Época em que a maioria das pessoas já não depende de um emprego remunerado para se sustentar."],
-  ["c5-p12", "working processes", "processos de trabalho", "Here, mental operations that more than one digital person can take part in directly.", "Aqui, operações mentais das quais mais de uma pessoa digital pode participar diretamente."],
-  ["c5-p16", "working memory", "memória de trabalho", "The ability to hold information in mind briefly and use it, as when doing arithmetic in your head.", "Capacidade de manter informações em mente por alguns instantes e usá-las, como ao fazer uma conta de cabeça."],
-  ["c5-p34", "standard efficient implementation", "implementação padrão e eficiente", "A way of running a digital mind with little waste, used as a benchmark for estimating costs.", "Modo de manter uma mente digital em funcionamento com pouco desperdício de recursos, usado como referência para estimar custos."],
-  ["c5-p36", "shared deliberation", "deliberação compartilhada", "Weighing a decision through a common thought process rather than simply comparing separate opinions.", "Avaliação de uma decisão por meio de um raciocínio em comum, em vez da simples troca de opiniões individuais."],
-  ["c5-p37", "supplemental allocation", "alocação suplementar", "Extra funds granted on top of the standard allowance.", "Verba concedida além do valor da cota padrão."],
-  ["c5-p47", "governance arrangements", "mecanismos de governança", "The rules that determine who can make decisions for an organization and how they answer for them.", "Regras que definem quem pode tomar decisões em nome de uma organização e como deve prestar contas delas."],
-  ["c5-p55", "merge", "se fundir", "For digital minds, to combine some or all of their mental processes into a single system.", "No caso de mentes digitais, reunir parte ou a totalidade de seus processos mentais em um só sistema."],
-  ["c5-p65", "working state", "estado de processamento", "The information a digital mind is using at a given moment, including thoughts still taking shape.", "Conjunto de informações que uma mente digital usa em dado momento, inclusive pensamentos ainda em formação."],
-  ["c5-p65", "previous rate of operation", "ritmo anterior de operação", "How much time a digital person experiences in each hour that passes outside the simulation.", "Quanto tempo uma pessoa digital vivencia a cada hora que passa fora da simulação."],
-  ["c5-p70", "protected suspension", "suspensão protegida", "A pause in a digital person's mental activity, with the information needed to resume it kept safe.", "Pausa na atividade mental de uma pessoa digital, com os dados necessários para retomá-la guardados em segurança."],
-  ["c6-p2", "computational assistance", "assistência computacional", "The use of computers to help the brain perform some of its functions.", "Uso de computadores para ajudar o cérebro a desempenhar algumas de suas funções."],
-  ["c6-p8", "amendment", "emenda", "Here, a proposed change to the text of the constitution.", "Aqui, uma proposta de alteração do texto da constituição."],
-  ["c6-p8", "referendums", "referendos", "Direct votes in which citizens approve or reject a specific measure.", "Votações em que os próprios cidadãos aprovam ou rejeitam uma medida específica."],
-  ["c6-p8", "thermal ceiling", "teto térmico", "A legal limit on sustained warming caused by industry, including the heat computers release as they run.", "Limite legal para o aquecimento duradouro causado pela indústria, inclusive pelo calor que os computadores liberam ao funcionar."],
-  ["c6-p8", "involuntary termination or modification", "encerramento ou modificação involuntários", "Ending a person's life or altering their mind without their consent.", "Pôr fim à vida de uma pessoa ou alterar sua mente sem o consentimento dela."],
-  ["c6-p17", "delegable representation", "representação delegável", "A voting system in which a voter can lend someone else the power to vote on particular issues and take it back.", "Sistema em que o eleitor pode autorizar alguém a votar em seu nome em certos assuntos e revogar essa autorização."],
-  ["c6-p18", "cognitive architecture", "arquitetura cognitiva", "How the parts of a mind that handle tasks such as perception, memory and reasoning fit together.", "Modo como se articulam as partes da mente responsáveis por funções como percepção, memória e raciocínio."],
-  ["c6-p22", "cognitive integration", "integração cognitiva", "Combining once separate mental processes so they work as parts of a single mind.", "União de processos mentais antes separados para que funcionem como partes de uma só mente."],
-  ["c6-p22", "held in trust", "em caráter fiduciário", "Entrusted to a representative who has a legal duty to act in the interests of those represented.", "Com o dever legal de agir no interesse das pessoas representadas."],
-  ["c7-p2", "cognitive states", "estados cognitivos", "Conditions of the mind at a given moment, such as being alert or absorbed in a memory.", "Condições da mente em dado momento, como estar em alerta ou absorto numa lembrança."],
-  ["c7-p4", "cognitive processes", "processos cognitivos", "The activities of the mind, such as noticing, remembering and reasoning.", "Atividades da mente, como perceber, recordar e raciocinar."],
-  ["c7-p9", "variable", "variável", "In a computer program, a name for a value that can change as the program runs.", "Em um programa de computador, nome dado a um valor que pode mudar durante a execução."],
-  ["c7-p10", "evidentiary weights", "pesos às evidências", "Theories of consciousness try to explain how subjective experience arises. The more evidence a theory has, the more it counts here.", "Teorias da consciência tentam explicar como surge a experiência subjetiva. Quanto mais evidências sustentam uma teoria, mais ela pesa na avaliação."],
-  ["c7-p16", "welfare accounts", "contas de bem-estar", "Records that track how well a population is doing using measures of health and quality of life.", "Registros que acompanham as condições de vida da população por meio de indicadores de saúde e qualidade de vida."],
-  ["c7-p16", "incidence of disease", "incidência de doenças", "How often new cases of illness arise in a population over a given period.", "Frequência com que surgem novos casos de doença numa população em determinado período."],
-  ["c7-p20", "intrinsically", "intrinsecamente", "Something matters intrinsically if it has value in itself, apart from anything else it brings about.", "Algo importa intrinsecamente quando tem valor por si só, independentemente dos efeitos que produz."],
-  ["c7-p20", "additional pleasure", "prazer adicional", "Economists call the benefit of one more unit of something its marginal utility. The last bite of a meal may give less pleasure than the first.", "Na economia, o benefício de uma unidade a mais de algo é a utilidade marginal. A última garfada de uma refeição pode dar menos prazer que a primeira."],
-  ["c7-p41", "welfare standard", "padrão revisado de bem-estar", "A rule for deciding which changes in people's lives count as improvements and how much they count.", "Critério para decidir quais mudanças na vida das pessoas contam como melhorias e que peso dar a cada uma."],
-  ["c7-p41", "expected moral value", "valor moral esperado", "An estimate that weighs the good or harm in each possible outcome by how likely it is.", "Estimativa que leva em conta o bem ou o mal de cada resultado possível e a probabilidade de que ele ocorra."],
-  ["c7-p43", "aggregate measure", "medida agregada", "A single total obtained here by adding up positive experiences across all those who have them.", "Aqui, o total que se obtém ao somar as experiências positivas de todos os que as vivenciam."],
-  ["c8-p6", "thermal ceiling", "teto térmico", "Running computers release heat. This rule limits how much the planet may warm as a result of industrial activity.", "Computadores em funcionamento liberam calor. Essa regra limita o quanto a atividade industrial pode aquecer o planeta."],
-  ["c8-p7", "ecosystems", "ecossistemas", "Communities of living things together with the air, water, soil and other surroundings they interact with.", "Conjuntos formados pelos seres vivos de uma área e pelos elementos do ambiente com que interagem, como ar, água e solo."],
-  ["c8-p15", "radiators", "radiadores", "Large surfaces that shed heat as infrared light, even in a vacuum where there is no air to carry heat away.", "Grandes superfícies que liberam calor na forma de radiação infravermelha, mesmo no vácuo, onde não há ar para levar o calor embora."],
-  ["c8-p19", "global indicator", "indicador global", "One number that summarizes conditions across the planet, such as the average surface temperature.", "Um único número que resume as condições do planeta, como a temperatura média da superfície."],
-  ["c8-p20", "conservation allocations", "alocações de conservação", "Shares of resources set aside specifically to protect natural environments.", "Parcelas dos recursos reservadas especificamente para proteger ambientes naturais."],
-  ["c9-p2", "consolidated district", "distrito consolidado", "An area where homes are grouped together so they can share services such as cooling.", "Área em que as moradias ficam próximas umas das outras para compartilhar serviços como a refrigeração."],
-  ["c9-p3", "acoustics", "acústica", "The way a room's shape and materials affect how sound travels, echoes and fades.", "Modo como a forma e os materiais de uma sala influenciam a propagação, o eco e a duração do som."],
-  ["c9-p9", "value of the opportunities foregone", "valor estimado das oportunidades perdidas", "Economists call this the opportunity cost: the benefit given up by not choosing the best alternative use of a resource.", "Na economia, é o custo de oportunidade: o benefício a que se renuncia ao deixar de dar a um recurso seu melhor uso alternativo."],
-  ["c9-p12", "opinion", "parecer", "A formal written assessment setting out a conclusion and the reasons for it.", "Análise formal por escrito que apresenta uma conclusão e os motivos que a fundamentam."],
-  ["c9-p50", "protected person", "pessoa protegida", "Someone covered by the constitutional guarantee of support for basic needs.", "Quem tem o atendimento das necessidades básicas assegurado pela constituição."],
-  ["c9-p55", "fair claim", "direito justo", "An entitlement to a share judged fair in the circumstances, rather than to a fixed amount.", "Direito a uma parcela considerada justa nas circunstâncias, e não a uma quantidade fixa."],
-  ["c9-p55", "deliberate termination of persons", "encerramento deliberado de pessoas", "The legal term here for intentionally ending a person's existence, whether biological or digital.", "Expressão jurídica que designa aqui o ato de pôr fim de propósito à existência de uma pessoa, biológica ou digital."],
-  ["c9-p57", "retained and delegated political authorizations", "autorizações políticas preservadas e delegadas", "Voting powers kept under an earlier arrangement or entrusted by one voter to another party.", "Poderes de voto mantidos de um arranjo anterior ou conferidos por um eleitor a quem vota em seu nome."],
-  ["c9-p57", "procedural irregularity", "irregularidade processual", "A departure from the rules for conducting a vote, regardless of which side wins.", "Descumprimento de uma regra sobre como conduzir a votação, independentemente de quem vença."],
-  ["c10-p1", "common allocation system", "sistema comum de alocação", "The rules for deciding how to divide shared resources such as land, energy and machinery.", "Conjunto de regras que define como repartir recursos comuns, como terra, energia e máquinas."],
-  ["c10-p5", "capital", "capital", "The money and other resources needed to get an undertaking started.", "Dinheiro e outros recursos necessários para pôr um empreendimento em marcha."],
-  ["c10-p6", "assets", "bens", "Things of value that can be owned, such as land, buildings and equipment.", "Tudo o que tem valor e pode ser objeto de propriedade, como terrenos, edifícios e equipamentos."],
-  ["c10-p7", "dedicated resource allocation", "alocação exclusiva de recursos", "A share of resources set aside for a particular use.", "Parcela dos recursos reservada para uma finalidade específica."],
-  ["c10-p11", "industrial capacity", "capacidade industrial", "How much the available factories and equipment can produce in a given time.", "Quanto as fábricas e os equipamentos disponíveis conseguem produzir em determinado período."],
-  ["c10-p14", "irrevocable entitlement", "direito irrevogável", "A right that the authority granting it cannot later take back.", "Direito que a autoridade que o concedeu não pode retirar depois."],
-  ["c10-p18", "immunity", "imunidade", "A legal exemption from a duty that would otherwise apply.", "Dispensa, prevista em lei, de uma obrigação que de outro modo se aplicaria."],
-  ["c11-p2", "independently maintained atmospheres", "atmosferas mantidas de forma independente", "Enclosed areas can have their own air supply, with pressure and gas levels controlled separately from the air outside.", "Em áreas fechadas, é possível controlar a pressão e a composição do ar sem depender das condições externas."],
-  ["c11-p14", "replacement cost", "custo de sua substituição", "What it would cost today to provide something that serves the same purposes.", "Quanto custaria hoje oferecer algo que cumprisse as mesmas funções."],
-  ["c11-p17", "biological reserve", "reserva biológica", "Here, an area set aside to maintain the conditions that living organisms, including humans, need to survive.", "Aqui, área destinada a manter as condições de que os seres vivos, inclusive os humanos, precisam para sobreviver."],
-  ["c11-p19", "endowment", "fundo patrimonial", "A pool of money or property set aside to support a purpose over the long term, often through investment income.", "Conjunto de bens ou recursos destinado a sustentar uma atividade a longo prazo, em geral com os rendimentos de aplicações."],
-  ["c11-p19", "revert", "reverteriam", "To return to a previous owner's or administrator's control under the terms of an agreement.", "Voltariam ao controle do proprietário ou administrador anterior, conforme previsto em acordo."],
-  ["c11-p23", "welfare tribunal", "tribunal de bem-estar", "A body that settles disputes by applying the rules for weighing gains and losses in well-being.", "Órgão que resolve disputas aplicando as regras de avaliação de ganhos e perdas de bem-estar."],
-  ["c11-p26", "psychological continuity", "continuidade psicológica", "The links between an earlier and a later mind through memories, intentions and traits that persist over time.", "Vínculo entre uma mente em dois momentos distintos, ou entre duas mentes, por meio de lembranças, intenções e traços que persistem ao longo do tempo."],
-  ["c11-p36", "purchasing power", "poder de compra", "How much a given sum of money can buy at current prices.", "Quantidade de bens e serviços que uma soma de dinheiro permite comprar aos preços atuais."],
-  ["c11-p38", "additional welfare", "bem-estar adicional", "The difference in well-being a particular change would make compared with leaving things as they are.", "Diferença entre o bem-estar que se obteria com determinada mudança e o que se teria sem ela."],
-  ["c11-p48", "viable population", "população viável", "A group large and diverse enough to sustain itself over many generations under the conditions it faces.", "Grupo com tamanho e diversidade suficientes para se manter por muitas gerações nas condições em que vive."],
-  ["c12-p1", "independent mandate", "mandato independente", "Formal authority to carry out a particular duty without taking instructions from another body.", "Poder formal de cumprir uma função específica sem receber ordens de outro órgão."],
-  ["c12-p2", "working state", "estado de processamento", "The information a running system needs to pick up its current tasks exactly where it left off.", "Conjunto de informações de que um sistema precisa para retomar as tarefas em andamento exatamente de onde parou."],
-  ["c12-p18", "expected value", "valor esperado", "An average of the values of possible outcomes, giving each outcome weight in proportion to its probability.", "Média dos valores dos resultados possíveis, em que o peso de cada resultado é proporcional à sua probabilidade."],
-  ["c12-p35", "independent subjects", "sujeitos independentes", "Beings that each have a point of view of their own from which they experience the world.", "Seres que vivenciam o mundo cada qual de um ponto de vista próprio."],
-  ["c12-p36", "distribution of experience", "distribuição da experiência", "How experiences are divided among those who have them, as distinct from how much experience there is in total.", "Como as experiências se repartem entre os seres que as vivenciam, e não a quantidade total de experiências."],
-  ["c12-p66", "intrinsically valuable", "valor intrínseco", "Worth having for its own sake, apart from any further benefits it might bring.", "Valor que algo tem por si só, independentemente de outros benefícios que possa trazer."],
-  ["c12-p72", "fundamental property", "propriedade fundamental", "A basic feature that does not arise from the way simpler parts are arranged.", "Característica básica que não resulta da maneira como partes mais simples se organizam."],
-  ["c12-p79", "subjects of experience", "sujeitos da experiência", "Those who feel or perceive something. To feel pain, for example, is to be the subject of that experience.", "Quem sente ou percebe algo. Quem sente uma dor, por exemplo, é o sujeito dessa experiência."],
-  ["c12-p79", "agents", "agentes", "In philosophy, an agent is someone or something capable of choosing a course of action and carrying it out.", "Em filosofia, agente é um ser ou sistema capaz de escolher como agir e pôr essa escolha em prática."],
-  ["c12-p81", "agency", "agência", "The capacity to act on one's own decisions and influence what happens.", "Capacidade de agir de acordo com as próprias decisões e influir no que acontece."],
-  ["c12-p94", "theories of value", "teorias de valor", "Accounts of what makes something good or bad and how different goods can be compared.", "Explicações sobre o que torna algo bom ou ruim e como se podem comparar diferentes formas de bem."],
-  ["c12-p98", "moral hypotheses", "hipóteses morais", "Ideas under consideration about what is right or wrong and what ought to be done.", "Ideias em exame sobre o que é certo ou errado e como se deve agir."],
-  ["c12-p102", "right of refusal", "direito de recusa", "A recognized right to say no to a proposed action, not just the ability to voice an objection.", "Direito reconhecido de dizer não a uma medida proposta, e não apenas de manifestar discordância."],
-  ["c12-p102", "moral premise", "premissa moral", "A judgment about what is good or right that an argument takes as its starting point.", "Juízo sobre o que é bom ou certo que serve de ponto de partida para um argumento."],
-  ["c13-p3", "Fusion complexes", "Complexos de fusão", "Facilities that produce energy by joining light atomic nuclei into heavier ones, the process that powers the Sun.", "Instalações que produzem energia ao unir núcleos atômicos leves em núcleos mais pesados, pelo mesmo processo que alimenta o Sol."],
-  ["c13-p3", "Solar collectors", "Coletores solares", "Devices that capture sunlight so its energy can be used as heat or converted into electricity.", "Dispositivos que captam a luz do Sol para aproveitar sua energia como calor ou convertê-la em eletricidade."],
-  ["c13-p3", "radiators", "radiadores", "In the vacuum of space, these surfaces shed excess heat by emitting infrared radiation.", "No vácuo do espaço, essas superfícies eliminam o excesso de calor emitindo radiação infravermelha."],
-  ["c13-p4", "dissipate", "dissipar", "Earth loses heat by radiating energy into space, and a warmer planet generally radiates more.", "A Terra perde calor ao emitir radiação para o espaço e, em geral, quanto mais quente o planeta, mais energia ele emite."],
-  ["c13-p5", "deep in the crust", "nas profundezas da crosta", "Far down in Earth's rocky outer layer, some microbes obtain energy from chemical reactions involving rocks and water.", "Nas profundezas da camada rochosa externa da Terra, alguns microrganismos obtêm energia de reações químicas que envolvem rochas e água."],
-  ["c13-p7", "construct successors", "construir suas sucessoras", "A self-replicating expedition uses materials at its destination to build new expeditions like itself.", "Uma expedição capaz de se reproduzir usa materiais que encontra no destino para montar outras expedições semelhantes."],
-  ["c13-p7", "faster than light", "mais depressa que a luz", "Light in a vacuum travels about 300,000 kilometers per second, the local speed limit for matter and information.", "No vácuo, a luz percorre cerca de 300 mil quilômetros por segundo, o limite local de velocidade para a matéria e a informação."],
-  ["c13-p8", "Milky Way", "Via Láctea", "Our home galaxy, a vast collection of stars including the Sun, held together by gravity.", "Nossa galáxia, um vasto conjunto de estrelas, entre elas o Sol, mantido unido pela gravidade."],
-  ["c13-p8", "expansion of space", "expansão do espaço", "As space expands, some galaxies grow so distant that even light sent toward them today will never arrive.", "Com a expansão do espaço, certas galáxias se afastam tanto que nem a luz enviada hoje em sua direção chegará até elas."],
-  ["c13-p10", "deliberation", "deliberação", "The process of weighing reasons and alternatives before deciding what to do.", "Processo de ponderar razões e alternativas antes de decidir como agir."],
-];
-
-function addFootnotes(){
-  let chapter, number;
-  for(const [id, en, pt, meaningEn, meaningPt] of footnotes){
-    const paragraph = document.getElementById(id);
-    const term = tr(en, pt);
-    const text = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-    let node = text.nextNode();
-    while(node && !node.data.includes(term)) node = text.nextNode();
-    if(!node){
-      console.warn(`Missing footnote phrase in ${id}: ${term}`);
-      continue;
-    }
-
-    const section = paragraph.closest('.chapter');
-    if(section !== chapter){
-      chapter = section;
-      number = 0;
-    }
-    const marker = document.createElement('button');
-    marker.type = 'button';
-    marker.className = 'note-ref';
-    marker.dataset.number = ++number;
-    const label = `${tr('Footnote','Nota de rodapé')} ${number}`;
-    marker.setAttribute('aria-label', `${label}: ${term}`);
-    marker.setAttribute('aria-haspopup', 'dialog');
-    marker.setAttribute('aria-controls', 'note-dialog');
-    marker.addEventListener('click', () => {
-      $('#note-label').textContent = label;
-      $('#note-title').textContent = term;
-      $('#note-definition').textContent = tr(meaningEn, meaningPt);
-      // Safari doesn't focus buttons on click. Give the dialog a return target.
-      marker.focus({preventScroll:true});
-      openPanel('note-dialog');
-    });
-
-    // A linked term ends at the landmark boundary. Keep the controls siblings.
-    const link = node.parentElement.closest('a');
-    if(link){
-      link.after(marker);
-      continue;
-    }
-
-    // Keep just the final word and its marker together across line breaks.
-    const index = node.data.indexOf(term);
-    const end = index + term.length;
-    node.splitText(end);
-    const word = node.splitText(index + term.lastIndexOf(' ') + 1);
-    const group = document.createElement('span');
-    group.className = 'note-anchor';
-    word.replaceWith(group);
-    group.append(word, marker);
-  }
-}
 
 function setLanguage(next,{preserve=true,writeURL=true}={}){
   const newLang=next==='pt-BR'?'pt-BR':'en';
@@ -1296,7 +1069,6 @@ function setLanguage(next,{preserve=true,writeURL=true}={}){
   $$('[data-pt]').forEach(el=>el.textContent=el.getAttribute('data-'+key));
   $$('[data-pt-html]').forEach(el=>el.innerHTML=el.getAttribute('data-'+key+'-html'));
   applyCharacterColors();
-  addFootnotes();
   for(const name of ['aria-label','alt'])$$('[data-pt-'+name+']').forEach(el=>el.setAttribute(name,el.getAttribute('data-'+key+'-'+name)));
   chapterEls.forEach(el=>el.dataset.title=el.getAttribute('data-title-'+key));
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));
