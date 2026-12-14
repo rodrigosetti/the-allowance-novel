@@ -2,11 +2,11 @@
 
 [Read in English](https://rodrigosetti.github.io/the-allowance-novel/?lang=en) · [Leia em português do Brasil](https://rodrigosetti.github.io/the-allowance-novel/?lang=pt-BR)
 
-An illustrated science-fiction novella in 13 chapters by Rodrigo Setti and GPT-6.2.
+An illustrated science-fiction novella in 14 chapters by Rodrigo Setti and GPT-6.2.
 
 > The first evidence that humanity had created conscious life was a budget report.
 
-Uma novela ilustrada de ficção científica em 13 capítulos, de Rodrigo Setti e GPT-6.2.
+Uma novela ilustrada de ficção científica em 14 capítulos, de Rodrigo Setti e GPT-6.2.
 
 > A primeira evidência de que a humanidade havia criado vida consciente foi um relatório orçamentário.
 
