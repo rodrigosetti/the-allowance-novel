@@ -11,6 +11,7 @@ Uma novela ilustrada de ficção científica em 14 capítulos, de Rodrigo Setti 
 > A primeira evidência de que a humanidade havia criado vida consciente foi um relatório orçamentário.
 
 ## Reading
+- Follow underlined passages to 22 illustrated political landmarks. Each includes historical context and a short fictional document. **Back to the passage** returns to the book.
 - Select a small superscript number for a definition in your reading language. **Back to reading** or `Esc` returns you to the same passage.
 
 - Switch between **EN** and **PT** without losing your place. Open **Aa** to change the text size, theme or **Character colors** (**Cores dos personagens**).
@@ -20,7 +21,7 @@ Uma novela ilustrada de ficção científica em 14 capítulos, de Rodrigo Setti 
 
 ## Read offline or preview changes
 
-Open `index.html` in a modern browser with `images/` beside it. Both editions and all illustrations are included. No dependencies, build step or backend are required.
+Open `index.html` in a modern browser with `images/` and `landmarks/` beside it. Both editions and all illustrations are included. No dependencies, build step or backend are required.
 
 To test sharing, which is hidden when opening a local file, serve the repository over HTTP:
 

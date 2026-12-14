@@ -8,6 +8,11 @@ const sizes = {small: 17, medium: 19, large: 23};
 document.body.classList.toggle('dark', settings?.theme === 'dark');
 document.body.style.setProperty('--type', (sizes[settings?.size] || 19) + 'px');
 
+// Repeat mentions supply their own paragraph instead of the primary passage.
+if (/^#c\d+-p\d+$/.test(location.hash)) {
+  for (const back of document.querySelectorAll('a[href^="../index.html"]')) back.hash = location.hash;
+}
+
 function setLanguage(language) {
   const key = language === 'pt-BR' ? 'pt' : 'en';
   document.documentElement.lang = language;
@@ -24,7 +29,7 @@ setLanguage(requested === 'pt-BR' || requested === 'pt' ? 'pt-BR' : 'en');
 for (const button of document.querySelectorAll('button')) {
   button.addEventListener('click', () => {
     setLanguage(button.lang);
-    if (location.protocol !== 'file:') history.replaceState(null, '', '?lang=' + button.lang);
+    if (location.protocol !== 'file:') history.replaceState(null, '', '?lang=' + button.lang + location.hash);
     try { localStorage.setItem('allowance-v1:language', JSON.stringify(button.lang)); } catch {}
   });
 }
