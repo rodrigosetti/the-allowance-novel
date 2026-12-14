@@ -1,0 +1,90 @@
+:root {
+  --paper: #f6f2e9;
+  --card: #eee7d9;
+  --ink: #22251f;
+  --muted: #6d6a5e;
+  --line: #d5cdbd;
+  --accent: #9c452d;
+  --type: 19px;
+  --display: Baskerville, "Iowan Old Style", Georgia, "Noto Serif", serif;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 clamp(20px, 5vw, 56px) 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--type)/1.65 "Iowan Old Style", Baskerville, Georgia, "Noto Serif", serif;
+  overflow-wrap: break-word;
+}
+@media screen {
+  body.dark {
+    color-scheme: dark;
+    --paper: #1e211f;
+    --card: #292d29;
+    --ink: #e8e0d1;
+    --muted: #b4aa99;
+    --line: #44473e;
+    --accent: #e8a18a;
+  }
+}
+header, footer, nav { font: 600 14px/1.4 var(--sans) }
+header, nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+header { border-bottom: 1px solid var(--line); min-height: 70px }
+a { color: var(--accent); text-decoration: none; padding-block: 13px }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .25em }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.languages { white-space: nowrap; padding: 3px; border: 1px solid var(--line); border-radius: 3px }
+button { background: transparent; border: none; cursor: pointer; color: var(--muted); font: 600 12px var(--sans); padding: 11px }
+button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: inset 0 -2px var(--accent) }
+.plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+img { display: block; width: 100%; height: auto }
+.label, .source, nav span:not(a span) {
+  font: 600 11px/1.5 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.source, nav span:not(a span) { color: var(--muted); letter-spacing: .1em }
+h1 { margin: .3em 0 .4em; font: 400 clamp(40px, 5.8vw, 74px)/1.02 var(--display); letter-spacing: -.045em; hyphens: auto }
+article, footer { max-width: 670px; margin: 0 auto }
+h2 { margin: 1.2em 0 .38em; font: 400 1.52em/1.15 var(--display); letter-spacing: -.025em }
+p, ol { margin: 0 }
+section {
+  background: var(--card);
+  border-top: 3px double var(--accent);
+  padding: clamp(20px, 4vw, 40px);
+  margin: 2em 0;
+  font-size: .94em;
+}
+section h2 { margin: .4em 0 .75em }
+ol { padding-left: 1.5em }
+li { padding-left: .3em }
+li + li { margin-top: .7em }
+li::marker { color: var(--accent); font-variant-numeric: lining-nums }
+footer { text-align: center }
+nav { margin-bottom: 1rem; border-block: 1px solid var(--line); padding-block: .45rem }
+nav > span { white-space: nowrap }
+@media (min-width: 621px) { body { font-size: calc(var(--type) + 2px) } }
+@media (max-width: 620px) {
+  .plate { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem }
+  img { max-width: 300px; margin: auto }
+  h1 { font-size: clamp(36px, 10vw, 54px) }
+  header, nav { font-size: 13px }
+}
+@media print {
+  header, footer { display: none }
+  body { font-size: 12pt; padding: 0 }
+  .plate { padding-block: 12pt; grid-template-columns: 1fr 140pt }
+  h1 { font-size: 32pt }
+  section { break-inside: avoid; padding: 12pt }
+}
